@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for having a look! What the editor knows about your program comes from [snacc](https://github.com/snacc-lang/snacc) itself (`compiler/lsp`), so a wrong mistake or a missing completion belongs there. This repository has the part around it.
+Thanks for having a look! What the editor knows about your program comes from [snacc](https://github.com/snacc-lang/snacc) itself (`compiler/editor/lsp`), so a wrong mistake or a missing completion belongs there. This repository has the part around it.
 
 ```sh
 pnpm install
