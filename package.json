@@ -309,12 +309,13 @@
       },
       {
         "name": "snacc-plain",
-        "regexp": "^(\\S.*?):(\\d+):(\\d+): (.+) \\[([\\w.-]+)\\]\\s*$",
+        "regexp": "^(\\S.*?):(\\d+):(\\d+): (?:(warning|note): )?(.+) \\[([\\w.-]+)\\]\\s*$",
         "file": 1,
         "line": 2,
         "column": 3,
-        "message": 4,
-        "code": 5
+        "severity": 4,
+        "message": 5,
+        "code": 6
       }
     ],
     "problemMatchers": [

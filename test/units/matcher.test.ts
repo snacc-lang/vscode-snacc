@@ -6,7 +6,7 @@ import manifest from "../../package.json" with { type: "json" };
 
 // Read as VS Code does it: the lines without colors, and each pattern on a line of its own.
 type Found = { severity: string; file?: string; line?: string; column?: string; message?: string; code?: string };
-type Pattern = { regexp: string } & { [part in "file" | "line" | "column" | "message" | "code"]?: number };
+type Pattern = { regexp: string } & { [part in "file" | "line" | "column" | "severity" | "message" | "code"]?: number };
 
 function found(text: string): Found[] {
   const lines = stripVTControlCharacters(text).split(/\r?\n/);
@@ -24,6 +24,8 @@ function found(text: string): Found[] {
           const text = group === undefined ? undefined : match[group];
           if (text !== undefined) out[part] = text;
         }
+        const level = parts.severity === undefined ? undefined : match[parts.severity];
+        if (level !== undefined) out.severity = level === "note" ? "info" : level;
       }
       return [out];
     });
@@ -51,8 +53,8 @@ test("a mistake, as a terminal and as a file gets it", async () => {
   expect(found(await said("broken.plain"))).toEqual([{ severity: "error", ...mismatch }]);
 });
 
-test("a warning and a note are no mistakes", async () => {
-  expect(found(await said("noted.terminal"))).toEqual([
+test.each(["terminal", "plain"])("a warning and a note are no mistakes, as a %s", async (form) => {
+  expect(found(await said(`noted.${form}`))).toEqual([
     { severity: "warning", ...unused },
     {
       severity: "info",
