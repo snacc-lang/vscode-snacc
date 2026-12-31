@@ -1,0 +1,42 @@
+{
+  "name": "snacc",
+  "scopeName": "source.snacc",
+  "fileTypes": ["sn"],
+  "patterns": [{ "include": "#code" }],
+  "repository": {
+    "code": {
+      "patterns": [
+        { "name": "comment.line.double-slash.snacc", "match": "//.*$" },
+        { "include": "#string" },
+        { "name": "constant.character.snacc", "match": "'(\\\\x[0-9a-fA-F]{2}|\\\\[^x]|[^'\\\\])'" },
+        { "name": "constant.numeric.snacc", "match": "\\b(0x[0-9a-fA-F_]+|0b[01_]+|[0-9][0-9_]*(\\.[0-9][0-9_]*)?(e[+-]?[0-9][0-9_]*)?)\\b" },
+        { "name": "keyword.operator.snacc", "match": "\\.\\." },
+        { "match": "\\.(_*[a-z][a-z0-9_]*(!(?!=))?)(?=\\()", "captures": { "1": { "name": "entity.name.function.snacc" } } },
+        { "match": "\\.(_*[a-z][a-z0-9_]*(!(?!=))?)", "captures": { "1": { "name": "variable.other.member.snacc" } } },
+        { "name": "variable.language.snacc", "match": "\\bself\\b" },
+        {
+          "name": "keyword.control.snacc",
+          "match": "\\b(mut|if|else|for|while|break|continue|return|is|in|and|or|not|use|interface|any|test|pub|priv)\\b(?!!(?!=))"
+        },
+        { "name": "entity.name.type.snacc", "match": "\\b_*[A-Z][A-Za-z0-9]*\\b" },
+        { "name": "entity.name.function.snacc", "match": "\\b_*[a-z][a-z0-9_]*(!(?!=))?(?=\\()" }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.snacc",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        { "name": "constant.character.escape.snacc", "match": "\\\\(x[0-9a-fA-F]{2}|[^x])" },
+        { "include": "#inside" }
+      ]
+    },
+    "inside": {
+      "name": "meta.embedded.snacc",
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [{ "include": "#block" }, { "include": "#code" }]
+    },
+    "block": { "begin": "\\{", "end": "\\}", "patterns": [{ "include": "#block" }, { "include": "#code" }] }
+  }
+}

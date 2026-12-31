@@ -1,0 +1,55 @@
+{
+  "name": "snacc",
+  "displayName": "snacc",
+  "description": "Colors, mistakes, completion and formatting for snacc",
+  "version": "0.1.0",
+  "publisher": "snacc",
+  "license": "BSL-1.0",
+  "engines": {
+    "vscode": "^1.82.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "languages": [
+      {
+        "id": "snacc",
+        "extensions": [
+          ".sn"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "snacc",
+        "scopeName": "source.snacc",
+        "path": "./snacc.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "snacc",
+      "properties": {
+        "snacc.path": {
+          "type": "string",
+          "default": "snacc",
+          "description": "The snacc binary."
+        }
+      }
+    }
+  },
+  "icon": "icon.png",
+  "categories": [
+    "Programming Languages",
+    "Formatters"
+  ],
+  "homepage": "https://snacc.bar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/snacc-lang/vscode-snacc.git"
+  },
+  "bugs": "https://github.com/snacc-lang/snacc/issues",
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
+}
