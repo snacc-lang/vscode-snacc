@@ -1,0 +1,4 @@
+/tmp/snacks/broken/main.sn:1:46: expected `int`, found `str` [type.value.mismatch]
+  1 | main := (sys: System) { sys.stdout.print(1 + "one") }
+    |                                              ^^^^^
+    |                                          ^ this is `int`

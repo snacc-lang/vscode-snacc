@@ -1,0 +1,7 @@
+[J[?7l[2m━━━━━━━━━━━━━━━━━━━━━━━━━[22m  0/3[?7h
+[1A[J[31m✗[39m [1mmain.sn: it can "count"[22m
+  ]8;;vscode://file/work/main.sn:10:27\[34mmain.sn:10:27[39m]8;;\: assertion failed
+  [2m  10 │[22m [35mtest[39m [32m"it can \"count\""[39m { [1m[31m[4mdouble(2) == 5[24m[39m[22m }
+    double(2) is 4
+
+[31m✗[39m [31m1 failed[39m, 2 passed  [2m37.4 ms[22m

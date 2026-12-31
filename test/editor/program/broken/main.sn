@@ -1,0 +1,3 @@
+main := (sys: System) { sys.stdout.print(1 + "one") }
+
+test "never runs" { 1 == 1 }

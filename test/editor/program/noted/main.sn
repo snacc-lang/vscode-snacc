@@ -1,0 +1,5 @@
+main := (sys: System) {
+    unused := 5
+    at := 2
+    sys.stdout.print("{at}")
+}

@@ -1,0 +1,4 @@
+[1m[31m✗[39m[22m [1mexpected `[36mint[39m`, found `[36mstr[39m`[22m  [2mtype.value.mismatch[22m
+[2m  ╭[22m ]8;;vscode://file/tmp/snacks/broken/main.sn:1:46\[34m/tmp/snacks/broken/main.sn:1:46[39m]8;;\
+[2m1 │[22m [34mmain[39m := (sys: [36mSystem[39m) { sys.stdout.[34mprint[39m([1m[36m[4m1[24m[39m[22m + [1m[31m[4m"one"[24m[39m[22m) }
+[2m  │[22m [36m                                         ╰─[39m this is `[36mint[39m`

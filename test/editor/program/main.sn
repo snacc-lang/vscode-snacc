@@ -1,0 +1,10 @@
+use shapes.square
+
+main := (sys: System) {
+    sys.stdout.print("{square.area(3)} {double(2)}")
+}
+
+double := (n: int) -> int { n * 2 }
+
+test "double" { double(2) == 4 }
+test "it can \"count\"" { double(2) == 5 }

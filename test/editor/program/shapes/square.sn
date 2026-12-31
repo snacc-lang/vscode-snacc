@@ -1,0 +1,3 @@
+pub area := (side: int) -> int { side * side }
+
+test "a square" { area(3) == 9 }
