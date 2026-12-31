@@ -1,0 +1,198 @@
+{
+  "name": "snacc",
+  "scopeName": "source.snacc",
+  "fileTypes": ["sn"],
+  "patterns": [{ "include": "#code" }],
+  "repository": {
+    "code": {
+      "patterns": [
+        { "include": "#comment" },
+        { "include": "#string" },
+        { "include": "#character" },
+        { "include": "#number" },
+        { "include": "#attribute" },
+        { "include": "#use" },
+        { "include": "#audience" },
+        { "include": "#definition" },
+        { "include": "#member" },
+        { "include": "#words" },
+        { "include": "#name" },
+        { "include": "#sign" }
+      ]
+    },
+    "comment": {
+      "name": "comment.line.double-slash.snacc",
+      "match": "(//).*$",
+      "captures": { "1": { "name": "punctuation.definition.comment.snacc" } }
+    },
+    "string": {
+      "name": "string.quoted.double.snacc",
+      "begin": "\"",
+      "end": "\"|$",
+      "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.snacc" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.string.end.snacc" } },
+      "patterns": [{ "include": "#escape" }, { "include": "#inside" }]
+    },
+    "escape": {
+      "patterns": [
+        { "name": "constant.character.escape.snacc", "match": "\\\\(x[0-9a-fA-F]{2}|[nrt\"'\\\\{}])" },
+        { "name": "invalid.illegal.escape.snacc", "match": "\\\\." }
+      ]
+    },
+    "inside": {
+      "name": "meta.interpolation.snacc",
+      "contentName": "meta.embedded.line.snacc",
+      "begin": "\\{",
+      "end": "\\}|$",
+      "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.snacc" } },
+      "endCaptures": { "0": { "name": "punctuation.section.embedded.end.snacc" } },
+      "patterns": [{ "include": "#block" }, { "include": "#code" }]
+    },
+    "block": {
+      "begin": "\\{",
+      "end": "\\}|$",
+      "beginCaptures": { "0": { "name": "punctuation.section.block.begin.snacc" } },
+      "endCaptures": { "0": { "name": "punctuation.section.block.end.snacc" } },
+      "patterns": [{ "include": "#block" }, { "include": "#code" }]
+    },
+    "character": {
+      "name": "constant.character.snacc",
+      "match": "'(?:(\\\\(?:x[0-9a-fA-F]{2}|[nrt\"'\\\\{}]))|[^'\\\\])'",
+      "captures": { "1": { "name": "constant.character.escape.snacc" } }
+    },
+    "number": {
+      "patterns": [
+        { "name": "constant.numeric.hex.snacc", "match": "\\b0x[0-9a-fA-F_]+\\b" },
+        { "name": "constant.numeric.binary.snacc", "match": "\\b0b[01_]+\\b" },
+        { "name": "constant.numeric.float.snacc", "match": "\\b[0-9][0-9_]*(\\.[0-9][0-9_]*(e[+-]?[0-9][0-9_]*)?|e[+-]?[0-9][0-9_]*)\\b" },
+        { "name": "constant.numeric.integer.snacc", "match": "\\b[0-9][0-9_]*\\b" }
+      ]
+    },
+    "attribute": {
+      "comment": "The brackets behind it are read as any others.",
+      "name": "meta.attribute.snacc",
+      "match": "(@)((?:[a-z_][a-z0-9_]*\\.)*)(_*[A-Z][A-Za-z0-9]*)?",
+      "captures": {
+        "1": { "name": "punctuation.definition.attribute.snacc" },
+        "2": { "patterns": [{ "include": "#module" }] },
+        "3": { "patterns": [{ "include": "#capital" }] }
+      }
+    },
+    "use": {
+      "patterns": [
+        {
+          "name": "meta.use.snacc",
+          "begin": "\\b(use)\\s+([a-z_][a-z0-9_.]*\\.)(\\()",
+          "end": "\\)",
+          "beginCaptures": {
+            "1": { "name": "keyword.control.import.snacc" },
+            "2": { "patterns": [{ "include": "#module" }] },
+            "3": { "name": "punctuation.section.parens.begin.snacc" }
+          },
+          "endCaptures": { "0": { "name": "punctuation.section.parens.end.snacc" } },
+          "patterns": [{ "include": "#comment" }, { "include": "#module" }, { "include": "#capital" }]
+        },
+        {
+          "name": "meta.use.snacc",
+          "match": "\\b(use)\\s+([a-z_][a-z0-9_]*(?:\\.[a-z_][a-z0-9_]*)*)(?:(\\.)(_*[A-Z][A-Za-z0-9]*))?",
+          "captures": {
+            "1": { "name": "keyword.control.import.snacc" },
+            "2": { "patterns": [{ "include": "#module" }] },
+            "3": { "name": "punctuation.accessor.snacc" },
+            "4": { "patterns": [{ "include": "#capital" }] }
+          }
+        }
+      ]
+    },
+    "audience": {
+      "begin": "\\b(pub)(\\()",
+      "end": "\\)",
+      "beginCaptures": {
+        "1": { "name": "storage.modifier.snacc" },
+        "2": { "name": "punctuation.section.parens.begin.snacc" }
+      },
+      "endCaptures": { "0": { "name": "punctuation.section.parens.end.snacc" } },
+      "patterns": [{ "include": "#comment" }, { "include": "#module" }]
+    },
+    "definition": {
+      "comment": "`(` opens a function when a name with a `:` or a `self` comes first, or nothing does. What stands on a line of its own behind it cannot be seen from here, and is one nearly always.",
+      "match": "(?<![.A-Za-z0-9_!])(_*[a-z][a-z0-9_]*(?:!(?!=))?)(?=(?:\\([^()]*\\))?\\s*:=\\s*\\(\\s*(?:$|\\)|&|mut\\b|self\\b|_*[a-z][a-z0-9_]*\\s*:(?!=)))",
+      "captures": { "1": { "name": "entity.name.function.snacc" } }
+    },
+    "member": {
+      "patterns": [
+        {
+          "match": "(?<!\\.)(\\.)(_*[a-z][a-z0-9_]*(?:!(?!=))?)(?=\\()",
+          "captures": {
+            "1": { "name": "punctuation.accessor.snacc" },
+            "2": { "name": "entity.name.function.member.snacc" }
+          }
+        },
+        {
+          "match": "(?<!\\.)(\\.)(_*[a-z][a-z0-9_]*(?:!(?!=))?)",
+          "captures": {
+            "1": { "name": "punctuation.accessor.snacc" },
+            "2": { "name": "variable.other.property.snacc" }
+          }
+        }
+      ]
+    },
+    "words": {
+      "comment": "All words of the language, each once. The suite holds these lists to the compiler.",
+      "patterns": [
+        { "name": "storage.modifier.snacc", "match": "\\b(mut|pub|priv|any)\\b(?!!(?!=))" },
+        { "name": "storage.type.snacc", "match": "\\b(interface|test)\\b(?!!(?!=))" },
+        { "name": "keyword.control.import.snacc", "match": "\\b(use)\\b(?!!(?!=))" },
+        { "name": "keyword.control.snacc", "match": "\\b(if|else|for|while|break|continue|return|is|in)\\b(?!!(?!=))" },
+        { "name": "keyword.operator.wordlike.snacc", "match": "\\b(and|or|not)\\b(?!!(?!=))" },
+        { "name": "variable.language.self.snacc", "match": "\\b(self)\\b(?!!(?!=))" }
+      ]
+    },
+    "module": {
+      "patterns": [
+        { "name": "entity.name.namespace.snacc", "match": "\\b_*[a-z][a-z0-9_]*\\b" },
+        { "name": "punctuation.accessor.snacc", "match": "\\." }
+      ]
+    },
+    "capital": {
+      "patterns": [
+        { "name": "constant.language.boolean.snacc", "match": "\\b(True|False)\\b" },
+        { "name": "entity.name.type.snacc", "match": "\\b_*[A-Z][A-Za-z0-9]*\\b" }
+      ]
+    },
+    "scalars": {
+      "comment": "The types of the language in small letters. The suite asks the compiler for each.",
+      "name": "support.type.primitive.snacc",
+      "match": "\\b(int|i8|i16|i32|i64|u8|u16|u32|u64|f32|f64|bool|str)\\b"
+    },
+    "name": {
+      "patterns": [
+        { "include": "#capital" },
+        { "comment": "What a capital stands behind is a module.", "name": "entity.name.namespace.snacc", "match": "\\b_*[a-z][a-z0-9_]*(?=(\\.[a-z_][a-z0-9_]*)*\\.[A-Z])" },
+        { "include": "#scalars" },
+        { "name": "entity.name.function.snacc", "match": "\\b_*[a-z][a-z0-9_]*(!(?!=))?(?=\\()" },
+        { "name": "variable.other.readwrite.snacc", "match": "\\b_*[a-z][a-z0-9_]*(!(?!=))?" }
+      ]
+    },
+    "sign": {
+      "patterns": [
+        { "name": "keyword.operator.definition.snacc", "match": ":=" },
+        { "name": "storage.type.function.arrow.snacc", "match": "=>|->" },
+        { "name": "keyword.operator.comparison.snacc", "match": "==|!=|<=|>=|<|>" },
+        { "name": "keyword.operator.assignment.compound.snacc", "match": "[-+*]%=|[-+*/%]=" },
+        { "name": "keyword.operator.assignment.snacc", "match": "=" },
+        { "name": "keyword.operator.range.snacc", "match": "\\.\\.=?" },
+        { "name": "keyword.operator.arithmetic.snacc", "match": "[-+*]%|[-+*/%]" },
+        { "name": "keyword.operator.try.snacc", "match": "\\?" },
+        { "name": "keyword.operator.reference.snacc", "match": "&" },
+        { "name": "keyword.operator.alternative.snacc", "match": "\\|" },
+        { "name": "punctuation.accessor.snacc", "match": "\\." },
+        { "name": "punctuation.separator.type.snacc", "match": ":" },
+        { "name": "punctuation.separator.comma.snacc", "match": "," },
+        { "name": "punctuation.section.block.snacc", "match": "[{}]" },
+        { "name": "punctuation.section.parens.snacc", "match": "[()]" },
+        { "name": "punctuation.section.brackets.snacc", "match": "[\\[\\]]" }
+      ]
+    }
+  }
+}

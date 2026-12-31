@@ -1,3 +1,11 @@
-.gitignore
-.jj/**
-.git/**
+**
+!dist/extension.cjs
+!images/icon.png
+!images/editor.png
+!syntaxes/*.json
+!language-configuration.json
+!snippets.json
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE

@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!syntaxes/snacc.tmLanguage.json", "!**/pnpm-lock.yaml", "!**/*.md"] },
+  "plugins": ["./scripts/no-cast.grit"],
+  "formatter": { "indentStyle": "space", "lineWidth": 120 },
+  "linter": {
+    "rules": {
+      "style": { "noNonNullAssertion": "error" },
+      "suspicious": { "noExplicitAny": "error", "noTsIgnore": "error" },
+      "nursery": { "noFloatingPromises": "error" }
+    }
+  }
+}

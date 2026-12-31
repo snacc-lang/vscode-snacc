@@ -1,0 +1,6 @@
+language js
+
+`$value as $type` as $cast where {
+  $cast <: not r"[\s\S]*\sas\s+const",
+  register_diagnostic(span=$cast, message="Parse it, or let the type follow: no casts.", severity="error")
+}
