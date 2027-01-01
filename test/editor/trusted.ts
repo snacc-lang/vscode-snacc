@@ -176,9 +176,9 @@ describe("tasks", () => {
     const uri = file("noted", "main.sn");
     await open(uri);
     const both = await until(
-      "both, as the server says them",
+      "both, as the server says them, and none that a task left",
       () => problems(uri),
-      (all) => all[1]?.severity === "Hint",
+      (all) => all.length > 1 && all.every((one) => one.severity === "Hint"),
     );
     assert.equal(await run("check", "noted"), 1);
     assert.equal(await run("run"), 0);
