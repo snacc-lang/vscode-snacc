@@ -116,20 +116,20 @@
     },
     "definition": {
       "comment": "`(` opens a function when a name with a `:` or a `self` comes first, or nothing does. What stands on a line of its own behind it cannot be seen from here, and is one nearly always.",
-      "match": "(?<![.A-Za-z0-9_!])(_*[a-z][a-z0-9_]*(?:!(?!=))?)(?=(?:\\([^()]*\\))?\\s*:=\\s*\\(\\s*(?:$|\\)|&|mut\\b|self\\b|_*[a-z][a-z0-9_]*\\s*:(?!=)))",
+      "match": "(?<![.A-Za-z0-9_!])(_*[a-z][a-z0-9_]*)(?=(?:\\([^()]*\\))?\\s*:=\\s*\\(\\s*(?:$|\\)|&|mut\\b|self\\b|_*[a-z][a-z0-9_]*\\s*:(?!=)))",
       "captures": { "1": { "name": "entity.name.function.snacc" } }
     },
     "member": {
       "patterns": [
         {
-          "match": "(?<!\\.)(\\.)(_*[a-z][a-z0-9_]*(?:!(?!=))?)(?=\\()",
+          "match": "(?<!\\.)(\\.)(_*[a-z][a-z0-9_]*)(?=\\()",
           "captures": {
             "1": { "name": "punctuation.accessor.snacc" },
             "2": { "name": "entity.name.function.member.snacc" }
           }
         },
         {
-          "match": "(?<!\\.)(\\.)(_*[a-z][a-z0-9_]*(?:!(?!=))?)",
+          "match": "(?<!\\.)(\\.)(_*[a-z][a-z0-9_]*)",
           "captures": {
             "1": { "name": "punctuation.accessor.snacc" },
             "2": { "name": "variable.other.property.snacc" }
@@ -140,12 +140,12 @@
     "words": {
       "comment": "All words of the language, each once. The suite holds these lists to the compiler.",
       "patterns": [
-        { "name": "storage.modifier.snacc", "match": "\\b(mut|pub|priv|any)\\b(?!!(?!=))" },
-        { "name": "storage.type.snacc", "match": "\\b(interface|test)\\b(?!!(?!=))" },
-        { "name": "keyword.control.import.snacc", "match": "\\b(use)\\b(?!!(?!=))" },
-        { "name": "keyword.control.snacc", "match": "\\b(if|else|for|while|break|continue|return|is|in)\\b(?!!(?!=))" },
-        { "name": "keyword.operator.wordlike.snacc", "match": "\\b(and|or|not)\\b(?!!(?!=))" },
-        { "name": "variable.language.self.snacc", "match": "\\b(self)\\b(?!!(?!=))" }
+        { "name": "storage.modifier.snacc", "match": "\\b(mut|pub|priv|any)\\b" },
+        { "name": "storage.type.snacc", "match": "\\b(interface|test)\\b" },
+        { "name": "keyword.control.import.snacc", "match": "\\b(use)\\b" },
+        { "name": "keyword.control.snacc", "match": "\\b(if|else|for|while|break|continue|return|is|in)\\b" },
+        { "name": "keyword.operator.wordlike.snacc", "match": "\\b(and|or|not)\\b" },
+        { "name": "variable.language.self.snacc", "match": "\\b(self)\\b" }
       ]
     },
     "module": {
@@ -170,8 +170,8 @@
         { "include": "#capital" },
         { "comment": "What a capital stands behind is a module.", "name": "entity.name.namespace.snacc", "match": "\\b_*[a-z][a-z0-9_]*(?=(\\.[a-z_][a-z0-9_]*)*\\.[A-Z])" },
         { "include": "#scalars" },
-        { "name": "entity.name.function.snacc", "match": "\\b_*[a-z][a-z0-9_]*(!(?!=))?(?=\\()" },
-        { "name": "variable.other.readwrite.snacc", "match": "\\b_*[a-z][a-z0-9_]*(!(?!=))?" }
+        { "name": "entity.name.function.snacc", "match": "\\b_*[a-z][a-z0-9_]*(?=\\()" },
+        { "name": "variable.other.readwrite.snacc", "match": "\\b_*[a-z][a-z0-9_]*" }
       ]
     },
     "sign": {

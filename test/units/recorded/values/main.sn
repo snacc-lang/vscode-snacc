@@ -24,6 +24,6 @@ main := (sys: System) {
     items := [two.make()]
     other := one.make()
     mut many: List(int) = []
-    for i in 0..1000 { many.push!(i) }
+    for i in 0..1000 { many.push(i) }
     sys.stdout.print("{text} {long.len()} {xs} {names} {nested} {p} {some} {none} {shapes} {map} {set} {tree} {pair} {items} {other} {many.len()}")
 }

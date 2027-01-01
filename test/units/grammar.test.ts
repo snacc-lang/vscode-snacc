@@ -42,18 +42,18 @@ async function scope(text: string, piece: string): Promise<string | undefined> {
 test("a function, a value and a type say what they are where they are defined", async () => {
   expect(await scope("area := (side: int) -> int { side }", "area")).toBe("entity.name.function");
   expect(await scope("run := () { }", "run")).toBe("entity.name.function");
-  expect(await scope("push! := (&mut self) { }", "push!")).toBe("entity.name.function");
+  expect(await scope("push := (&mut self) { }", "push")).toBe("entity.name.function");
   expect(await scope("first(T: Row) := (all: &List(T)) { }", "first")).toBe("entity.name.function");
   expect(await scope("long := (", "long")).toBe("entity.name.function");
   expect(await scope("limit := (1 + 2) * 3", "limit")).toBe("variable.other.readwrite");
   expect(await scope("Point := (x: int, y: int)", "Point")).toBe("entity.name.type");
 });
 
-test("words are words, except behind a dot and with a `!`", async () => {
+test("words are words, except behind a dot", async () => {
   expect(await scope("mut n := 1", "mut")).toBe("storage.modifier");
   expect(await scope("if a and b { }", "and")).toBe("keyword.operator.wordlike");
   expect(await scope("bits.and(a, b)", "and")).toBe("entity.name.function.member");
-  expect(await scope("it.test!()", "test!")).toBe("entity.name.function.member");
+  expect(await scope("it.test()", "test")).toBe("entity.name.function.member");
   expect(await scope("a!=b", "a")).toBe("variable.other.readwrite");
 });
 
