@@ -76,4 +76,4 @@ Tell us in the [issues](https://github.com/snacc-lang/vscode-snacc/issues), we'd
 
 ## License
 
-[Boost Software License 1.0](LICENSE).
+[The Unlicense](LICENSE).

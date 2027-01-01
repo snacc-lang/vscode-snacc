@@ -4,7 +4,7 @@
   "description": "Mistakes as you type, completion, tests, debugging and formatting for the snacc language",
   "version": "0.3.0",
   "publisher": "snacc",
-  "license": "BSL-1.0",
+  "license": "Unlicense",
   "preview": true,
   "icon": "images/icon.png",
   "galleryBanner": {
