@@ -1,8 +1,8 @@
 {
   "name": "snacc",
   "displayName": "snacc",
-  "description": "Mistakes as you type, completion, tests and formatting for the snacc language",
-  "version": "0.2.0",
+  "description": "Mistakes as you type, completion, tests, debugging and formatting for the snacc language",
+  "version": "0.3.0",
   "publisher": "snacc",
   "license": "BSL-1.0",
   "preview": true,
@@ -13,6 +13,7 @@
   },
   "categories": [
     "Programming Languages",
+    "Debuggers",
     "Formatters",
     "Testing"
   ],
@@ -21,7 +22,9 @@
     "sn",
     "language server",
     "formatter",
-    "compiler"
+    "compiler",
+    "debugger",
+    "gdb"
   ],
   "homepage": "https://snacc.bar",
   "repository": {
@@ -38,12 +41,13 @@
   "type": "module",
   "main": "./dist/extension.cjs",
   "activationEvents": [
-    "workspaceContains:main.sn"
+    "workspaceContains:main.sn",
+    "onDebugResolve:snacc"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": "limited",
-      "description": "Programs are read and checked, and not run, built or tested. The setting snacc.path of the folder is not used.",
+      "description": "Programs are read and checked, and not run, built, tested or debugged. The setting snacc.path of the folder is not used.",
       "restrictedConfigurations": [
         "snacc.path"
       ]
@@ -161,6 +165,13 @@
         "enablement": "isWorkspaceTrusted"
       },
       {
+        "command": "snacc.debug",
+        "title": "Debug program",
+        "category": "snacc",
+        "icon": "$(debug-alt)",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
         "command": "snacc.tests",
         "title": "Run tests",
         "category": "snacc",
@@ -199,6 +210,10 @@
           "when": "editorLangId == snacc && resourceScheme == file"
         },
         {
+          "command": "snacc.debug",
+          "when": "editorLangId == snacc && resourceScheme == file && isLinux"
+        },
+        {
           "command": "snacc.tests",
           "when": "editorLangId == snacc && resourceScheme == file"
         },
@@ -224,6 +239,18 @@
           "command": "snacc.run",
           "when": "editorLangId == snacc && resourceScheme == file",
           "group": "navigation@1"
+        },
+        {
+          "command": "snacc.debug",
+          "when": "editorLangId == snacc && resourceScheme == file && isLinux",
+          "group": "navigation@2"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "snacc.debug",
+          "when": "editorLangId == snacc && resourceScheme == file && isLinux",
+          "group": "navigation@2"
         }
       ]
     },
@@ -358,6 +385,87 @@
         "applyTo": "closedDocuments",
         "fileLocation": "absolute",
         "pattern": "$snacc-plain"
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "snacc"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "snacc",
+        "label": "snacc",
+        "languages": [
+          "snacc"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "The program: a folder with a main.sn, or a file. Without it, the program of the file in front."
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": [],
+                "description": "The arguments of the program."
+              },
+              "env": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "default": {},
+                "description": "Names for the environment of the program, on top of that of the editor. null takes one out."
+              },
+              "cwd": {
+                "type": "string",
+                "description": "Where the program runs. Without it, its folder."
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": false,
+                "description": "Stop at the first line of main."
+              },
+              "panics": {
+                "type": "boolean",
+                "default": true,
+                "description": "Stop when the program panics, before it ends."
+              },
+              "gdb": {
+                "type": "string",
+                "default": "gdb",
+                "description": "The gdb to use, 14 or newer."
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "snacc",
+            "request": "launch",
+            "name": "Debug program"
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "snacc: Debug program",
+            "description": "Builds the program and starts it under gdb.",
+            "body": {
+              "type": "snacc",
+              "request": "launch",
+              "name": "${1:Debug program}",
+              "program": "^\"\\${workspaceFolder}\""
+            }
+          }
+        ]
       }
     ]
   },

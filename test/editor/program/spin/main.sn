@@ -1,0 +1,5 @@
+main := (sys: System) {
+    mut n := 0
+    while n >= 0 { n = (n + 1) % 1000 }
+    sys.stdout.print("{n}")
+}

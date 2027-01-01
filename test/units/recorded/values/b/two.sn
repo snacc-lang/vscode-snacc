@@ -1,0 +1,2 @@
+pub Item := (b: str)
+pub make := () -> Item { Item("two") }

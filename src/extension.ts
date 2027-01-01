@@ -1,4 +1,5 @@
 import * as vscode from "vscode";
+import { debugging } from "./debug/session";
 import { program } from "./program";
 import { Server } from "./server";
 import { menu, Status } from "./status";
@@ -36,6 +37,14 @@ export async function activate(context: vscode.ExtensionContext): Promise<Inside
     "snacc.menu": () => menu(here),
     "snacc.run": (uri: unknown) => task("run", uri),
     "snacc.build": (uri: unknown) => task("build", uri),
+    "snacc.debug": async (uri: unknown) => {
+      const file = await front(uri);
+      if (!file) return;
+      const target = await program(file);
+      const folder = vscode.workspace.getWorkspaceFolder(vscode.Uri.file(target));
+      const config = { type: "snacc", request: "launch", name: "Debug program", program: target };
+      await vscode.debug.startDebugging(folder, config);
+    },
     "snacc.tests": async (uri: unknown) => {
       const file = await front(uri);
       if (file && !(await tests.program(await program(file)))) {
@@ -46,6 +55,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<Inside
   context.subscriptions.push(
     tests,
     new Status(here),
+    debugging(here, tasks),
     vscode.tasks.registerTaskProvider("snacc", tasks),
     vscode.workspace.onDidChangeConfiguration((change) => {
       if (change.affectsConfiguration("snacc.path")) return here.start();

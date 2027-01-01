@@ -1,0 +1,19 @@
+Point := (x: int, name: str)
+
+main := (sys: System) {
+    names := ["ann", "bo"]
+    p := Point(4, "here")
+    sys.stdout.print("{sys.args()} {sys.env.get("WHO")}")
+    sum := twice(p.x)
+    sys.stdout.print("{sum} {names}")
+    sys.stdout.print("{at(&[10, 20], sum)}")
+}
+
+twice := (n: int) -> int { n * 2 }
+
+at := (xs: &List(int), i: int) -> int { xs[i] }
+
+test "twice" {
+    four := twice(2)
+    four == 4
+}

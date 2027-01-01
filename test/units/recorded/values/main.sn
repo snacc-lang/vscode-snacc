@@ -1,0 +1,29 @@
+use a.one
+use b.two
+use std.maps
+use std.strings
+
+Point := (x: int, name: str)
+Shape := Circle(f64) | Rect(f64, f64) | Dot
+Tree := Leaf | Node(v: int, left: Tree)
+
+main := (sys: System) {
+    text := "a \"quoted\" \{line\}\n\t, é"
+    long := "x".repeat(5000)
+    xs := [10, 20, 30]
+    names := ["here", ""]
+    nested := [["a"], ["b", "c"]]
+    p := Point(4, "here")
+    some := Some(4)
+    none: Option(int) = None
+    shapes := [Circle(1.5), Rect(2.0, 3.0), Dot]
+    map := maps.Map.from(&[("a", 1), ("b", 2)])
+    set := maps.Set.from(&["q", "r"])
+    tree := Node(1, Node(2, Leaf))
+    pair := (200, -5)
+    items := [two.make()]
+    other := one.make()
+    mut many: List(int) = []
+    for i in 0..1000 { many.push!(i) }
+    sys.stdout.print("{text} {long.len()} {xs} {names} {nested} {p} {some} {none} {shapes} {map} {set} {tree} {pair} {items} {other} {many.len()}")
+}

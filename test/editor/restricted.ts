@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { access } from "node:fs/promises";
 import * as vscode from "vscode";
+import { resolve } from "../../src/debug/session";
 import { file, inside, open, until } from "./inside";
 
 describe("a folder that nobody trusts", () => {
@@ -20,5 +21,13 @@ describe("a folder that nobody trusts", () => {
   it("does not run its tests", async () => {
     const { tests } = await inside();
     assert.deepEqual(await tests.program(file().fsPath), { passed: 0, failed: 0, broken: 0 });
+  });
+
+  it("does not debug it", async () => {
+    // Not `startDebugging`: the editor asks for trust first, in a window that waits for somebody.
+    const { server } = await inside();
+    const folder = vscode.workspace.workspaceFolders?.[0];
+    const config = { type: "snacc", request: "launch", name: "Debug program", program: file().fsPath };
+    assert.equal(await resolve(server, folder, config), undefined);
   });
 });

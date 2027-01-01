@@ -13,7 +13,7 @@ const vscodeExecutablePath = await downloadAndUnzipVSCode(process.env.VSCODE ?? 
 // Without this it would open on the desktop of whoever runs it, whatever xvfb-run says.
 delete process.env.WAYLAND_DISPLAY;
 
-for (const suite of ["trusted", "restricted", "alone"]) {
+for (const suite of ["trusted", "debugging", "restricted", "alone"]) {
   const trusted = suite !== "restricted";
   // Short, since a socket stands in it.
   const top = await mkdtemp(path.join(tmpdir(), "sn-"));

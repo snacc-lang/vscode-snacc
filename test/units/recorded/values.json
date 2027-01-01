@@ -1,0 +1,1818 @@
+{
+  "locals": 2,
+  "gdb": {
+    "evaluate {\"context\":\"repl\",\"expression\":\"file \\\"/tmp/vsdbg-taxzZO/recapp\\\"\"}": {
+      "result": "Reading symbols from /tmp/vsdbg-taxzZO/recapp...\n",
+      "variablesReference": 0
+    },
+    "evaluate {\"context\":\"repl\",\"expression\":\"break exit if $_caller_is(\\\"die\\\")\"}": {
+      "result": "Breakpoint 1 at 0x401bc5: file /tmp/vsdbg-taxzZO/L/core/stop.sn, line 5.\n",
+      "variablesReference": 0
+    },
+    "evaluate {\"context\":\"repl\",\"expression\":\"skip -gfi \\\"/tmp/vsdbg-taxzZO/L/std/*.sn\\\"\"}": {
+      "result": "File(s) /tmp/vsdbg-taxzZO/L/std/*.sn will be skipped when stepping.\n",
+      "variablesReference": 0
+    },
+    "evaluate {\"context\":\"repl\",\"expression\":\"skip -gfi \\\"/tmp/vsdbg-taxzZO/L/core/*.sn\\\"\"}": {
+      "result": "File(s) /tmp/vsdbg-taxzZO/L/core/*.sn will be skipped when stepping.\n",
+      "variablesReference": 0
+    },
+    "variables {\"variablesReference\":1}": {
+      "variables": [
+        {
+          "variablesReference": 4,
+          "name": "sys",
+          "value": "",
+          "namedVariables": 12,
+          "type": "struct System"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":4}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "start",
+          "value": "140737488345664",
+          "type": "int"
+        },
+        {
+          "variablesReference": 6,
+          "name": "stdin",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Input"
+        },
+        {
+          "variablesReference": 7,
+          "name": "stdout",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Output"
+        },
+        {
+          "variablesReference": 8,
+          "name": "stderr",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Output"
+        },
+        {
+          "variablesReference": 9,
+          "name": "env",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Vars"
+        },
+        {
+          "variablesReference": 10,
+          "name": "fs",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Dir"
+        },
+        {
+          "variablesReference": 11,
+          "name": "net",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Net"
+        },
+        {
+          "variablesReference": 12,
+          "name": "clock",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct SystemClock"
+        },
+        {
+          "variablesReference": 13,
+          "name": "random",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Entropy"
+        },
+        {
+          "variablesReference": 14,
+          "name": "process",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct Process"
+        },
+        {
+          "variablesReference": 15,
+          "name": "signals",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Signals"
+        },
+        {
+          "variablesReference": 16,
+          "name": "tasks",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Tasks"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":6}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "file",
+          "value": "0",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":7}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "file",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":8}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "file",
+          "value": "2",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":9}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "around",
+          "value": "140737488345720",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":2}": {
+      "variables": [
+        {
+          "variablesReference": 21,
+          "name": "many",
+          "value": "",
+          "namedVariables": 3,
+          "type": "struct List(int)"
+        },
+        {
+          "variablesReference": 22,
+          "name": "other",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Item"
+        },
+        {
+          "variablesReference": 23,
+          "name": "items",
+          "value": "",
+          "namedVariables": 3,
+          "type": "struct List(Item)"
+        },
+        {
+          "variablesReference": 24,
+          "name": "pair",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct (int, int)"
+        },
+        {
+          "variablesReference": 25,
+          "name": "tree",
+          "value": "0x7fffb6c002c0",
+          "namedVariables": 1,
+          "memoryReference": "0x7fffb6c002c0",
+          "type": "struct Tree *"
+        },
+        {
+          "variablesReference": 26,
+          "name": "set",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Set(str)"
+        },
+        {
+          "variablesReference": 27,
+          "name": "map",
+          "value": "",
+          "namedVariables": 4,
+          "type": "struct Map(str, int)"
+        },
+        {
+          "variablesReference": 28,
+          "name": "shapes",
+          "value": "",
+          "namedVariables": 3,
+          "type": "struct List(Shape)"
+        },
+        {
+          "variablesReference": 29,
+          "name": "none",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Option(int)"
+        },
+        {
+          "variablesReference": 30,
+          "name": "some",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct Option(int)"
+        },
+        {
+          "variablesReference": 31,
+          "name": "p",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct Point"
+        },
+        {
+          "variablesReference": 32,
+          "name": "nested",
+          "value": "",
+          "namedVariables": 3,
+          "type": "struct List(List(str))"
+        },
+        {
+          "variablesReference": 33,
+          "name": "names",
+          "value": "",
+          "namedVariables": 3,
+          "type": "struct List(str)"
+        },
+        {
+          "variablesReference": 34,
+          "name": "xs",
+          "value": "",
+          "namedVariables": 3,
+          "type": "struct List(int)"
+        },
+        {
+          "variablesReference": 35,
+          "name": "long",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct str"
+        },
+        {
+          "variablesReference": 36,
+          "name": "text",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct str"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":21}": {
+      "variables": [
+        {
+          "variablesReference": 37,
+          "name": "items",
+          "value": "",
+          "indexedVariables": 1000,
+          "type": "int [1000]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "1000",
+          "type": "int"
+        },
+        {
+          "variablesReference": 0,
+          "name": "room",
+          "value": "2048",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":0,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "0",
+          "value": "0",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":1,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "1",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":2,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "2",
+          "value": "2",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":3,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "3",
+          "value": "3",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":4,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "4",
+          "value": "4",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":5,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "5",
+          "value": "5",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":6,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "6",
+          "value": "6",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":7,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "7",
+          "value": "7",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":8,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "8",
+          "value": "8",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":9,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "9",
+          "value": "9",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":10,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "10",
+          "value": "10",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":11,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "11",
+          "value": "11",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":12,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "12",
+          "value": "12",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":13,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "13",
+          "value": "13",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":14,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "14",
+          "value": "14",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":15,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "15",
+          "value": "15",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":16,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "16",
+          "value": "16",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":17,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "17",
+          "value": "17",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":18,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "18",
+          "value": "18",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":19,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "19",
+          "value": "19",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":20,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "20",
+          "value": "20",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":21,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "21",
+          "value": "21",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":22,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "22",
+          "value": "22",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":23,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "23",
+          "value": "23",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":24,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "24",
+          "value": "24",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":25,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "25",
+          "value": "25",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":26,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "26",
+          "value": "26",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":27,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "27",
+          "value": "27",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":28,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "28",
+          "value": "28",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":29,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "29",
+          "value": "29",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":30,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "30",
+          "value": "30",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":31,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "31",
+          "value": "31",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":32,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "32",
+          "value": "32",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":22}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "a",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":23}": {
+      "variables": [
+        {
+          "variablesReference": 74,
+          "name": "items",
+          "value": "0x7fffb6c002e0",
+          "namedVariables": 1,
+          "memoryReference": "0x7fffb6c002e0",
+          "type": "struct Item *"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "1",
+          "type": "int"
+        },
+        {
+          "variablesReference": 0,
+          "name": "room",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":74}": {
+      "variables": [
+        {
+          "variablesReference": 77,
+          "name": "value",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Item"
+        }
+      ]
+    },
+    "evaluate {\"context\":\"watch\",\"expression\":\"((struct 'Item' *) 0x7fffb6c002e0)[0]\"}": {
+      "variablesReference": 78,
+      "result": "",
+      "namedVariables": 1,
+      "type": "struct Item"
+    },
+    "variables {\"variablesReference\":77}": {
+      "variables": [
+        {
+          "variablesReference": 79,
+          "name": "b",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct str"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":78}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "a",
+          "value": "4195813",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":24}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "0",
+          "value": "200",
+          "type": "int"
+        },
+        {
+          "variablesReference": 0,
+          "name": "1",
+          "value": "-5",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":25}": {
+      "variables": [
+        {
+          "variablesReference": 83,
+          "name": "value",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct Tree"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":83}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "tag",
+          "value": "Node",
+          "type": "enum Tree"
+        },
+        {
+          "variablesReference": 85,
+          "name": "Node",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct Node"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":85}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "v",
+          "value": "1",
+          "type": "int"
+        },
+        {
+          "variablesReference": 87,
+          "name": "left",
+          "value": "0x7fffb6c002a0",
+          "namedVariables": 1,
+          "memoryReference": "0x7fffb6c002a0",
+          "type": "struct Tree *"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":87}": {
+      "variables": [
+        {
+          "variablesReference": 88,
+          "name": "value",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct Tree"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":88}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "tag",
+          "value": "Node",
+          "type": "enum Tree"
+        },
+        {
+          "variablesReference": 90,
+          "name": "Node",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct Node"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":90}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "v",
+          "value": "2",
+          "type": "int"
+        },
+        {
+          "variablesReference": 92,
+          "name": "left",
+          "value": "0x7fffb6c00280",
+          "namedVariables": 1,
+          "memoryReference": "0x7fffb6c00280",
+          "type": "struct Tree *"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":92}": {
+      "variables": [
+        {
+          "variablesReference": 93,
+          "name": "value",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Tree"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":93}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "tag",
+          "value": "Leaf",
+          "type": "enum Tree"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":26}": {
+      "variables": [
+        {
+          "variablesReference": 95,
+          "name": "map",
+          "value": "",
+          "namedVariables": 4,
+          "type": "struct Map(str, ())"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":95}": {
+      "variables": [
+        {
+          "variablesReference": 96,
+          "name": "order",
+          "value": "",
+          "namedVariables": 3,
+          "type": "struct List(str)"
+        },
+        {
+          "variablesReference": 97,
+          "name": "stored",
+          "value": "",
+          "namedVariables": 3,
+          "type": "struct List(())"
+        },
+        {
+          "variablesReference": 98,
+          "name": "slots",
+          "value": "",
+          "namedVariables": 3,
+          "type": "struct List(u32)"
+        },
+        {
+          "variablesReference": 0,
+          "name": "seed",
+          "value": "0",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":96}": {
+      "variables": [
+        {
+          "variablesReference": 100,
+          "name": "items",
+          "value": "0x7fffb6c00200",
+          "namedVariables": 1,
+          "memoryReference": "0x7fffb6c00200",
+          "type": "struct str *"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "2",
+          "type": "int"
+        },
+        {
+          "variablesReference": 0,
+          "name": "room",
+          "value": "5",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":100}": {
+      "variables": [
+        {
+          "variablesReference": 103,
+          "name": "value",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct str"
+        }
+      ]
+    },
+    "evaluate {\"context\":\"watch\",\"expression\":\"((struct 'str' *) 0x7fffb6c00200)[0]\"}": {
+      "variablesReference": 104,
+      "result": "",
+      "namedVariables": 2,
+      "type": "struct str"
+    },
+    "variables {\"variablesReference\":103}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "bytes",
+          "value": "\"q\"",
+          "type": "u8 [1]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":104}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "bytes",
+          "value": "\"q\"",
+          "type": "u8 [1]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "evaluate {\"context\":\"watch\",\"expression\":\"((struct 'str' *) 0x7fffb6c00200)[1]\"}": {
+      "variablesReference": 109,
+      "result": "",
+      "namedVariables": 2,
+      "type": "struct str"
+    },
+    "variables {\"variablesReference\":109}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "bytes",
+          "value": "\"r\"",
+          "type": "u8 [1]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":27}": {
+      "variables": [
+        {
+          "variablesReference": 112,
+          "name": "order",
+          "value": "",
+          "namedVariables": 3,
+          "type": "struct List(str)"
+        },
+        {
+          "variablesReference": 113,
+          "name": "stored",
+          "value": "",
+          "namedVariables": 3,
+          "type": "struct List(int)"
+        },
+        {
+          "variablesReference": 114,
+          "name": "slots",
+          "value": "",
+          "namedVariables": 3,
+          "type": "struct List(u32)"
+        },
+        {
+          "variablesReference": 0,
+          "name": "seed",
+          "value": "0",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":112}": {
+      "variables": [
+        {
+          "variablesReference": 116,
+          "name": "items",
+          "value": "0x7fffb6c00140",
+          "namedVariables": 1,
+          "memoryReference": "0x7fffb6c00140",
+          "type": "struct str *"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "2",
+          "type": "int"
+        },
+        {
+          "variablesReference": 0,
+          "name": "room",
+          "value": "6",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":116}": {
+      "variables": [
+        {
+          "variablesReference": 119,
+          "name": "value",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct str"
+        }
+      ]
+    },
+    "evaluate {\"context\":\"watch\",\"expression\":\"((struct 'str' *) 0x7fffb6c00140)[0]\"}": {
+      "variablesReference": 120,
+      "result": "",
+      "namedVariables": 2,
+      "type": "struct str"
+    },
+    "variables {\"variablesReference\":119}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "bytes",
+          "value": "\"a\"",
+          "type": "u8 [1]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":120}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "bytes",
+          "value": "\"a\"",
+          "type": "u8 [1]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":113}": {
+      "variables": [
+        {
+          "variablesReference": 125,
+          "name": "items",
+          "value": "",
+          "indexedVariables": 2,
+          "type": "int [2]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "2",
+          "type": "int"
+        },
+        {
+          "variablesReference": 0,
+          "name": "room",
+          "value": "6",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":0,\"variablesReference\":125}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "0",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "evaluate {\"context\":\"watch\",\"expression\":\"((struct 'str' *) 0x7fffb6c00140)[1]\"}": {
+      "variablesReference": 129,
+      "result": "",
+      "namedVariables": 2,
+      "type": "struct str"
+    },
+    "variables {\"count\":1,\"start\":1,\"variablesReference\":125}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "1",
+          "value": "2",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":129}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "bytes",
+          "value": "\"b\"",
+          "type": "u8 [1]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":28}": {
+      "variables": [
+        {
+          "variablesReference": 133,
+          "name": "items",
+          "value": "",
+          "indexedVariables": 3,
+          "type": "struct Shape [3]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "3",
+          "type": "int"
+        },
+        {
+          "variablesReference": 0,
+          "name": "room",
+          "value": "3",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":0,\"variablesReference\":133}": {
+      "variables": [
+        {
+          "variablesReference": 136,
+          "name": "0",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct Shape"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":136}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "tag",
+          "value": "Circle",
+          "type": "enum Shape"
+        },
+        {
+          "variablesReference": 138,
+          "name": "Circle",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Circle"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":138}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "0",
+          "value": "1.5",
+          "type": "f64"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":1,\"variablesReference\":133}": {
+      "variables": [
+        {
+          "variablesReference": 140,
+          "name": "1",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct Shape"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":140}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "tag",
+          "value": "Rect",
+          "type": "enum Shape"
+        },
+        {
+          "variablesReference": 142,
+          "name": "Rect",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct Rect"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":142}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "0",
+          "value": "2",
+          "type": "f64"
+        },
+        {
+          "variablesReference": 0,
+          "name": "1",
+          "value": "3",
+          "type": "f64"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":2,\"variablesReference\":133}": {
+      "variables": [
+        {
+          "variablesReference": 145,
+          "name": "2",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Shape"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":145}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "tag",
+          "value": "Dot",
+          "type": "enum Shape"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":29}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "tag",
+          "value": "None",
+          "type": "enum Option(int)"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":30}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "tag",
+          "value": "Some",
+          "type": "enum Option(int)"
+        },
+        {
+          "variablesReference": 149,
+          "name": "Some",
+          "value": "",
+          "namedVariables": 1,
+          "type": "struct Some"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":149}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "0",
+          "value": "4",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":31}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "x",
+          "value": "4",
+          "type": "int"
+        },
+        {
+          "variablesReference": 152,
+          "name": "name",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct str"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":152}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "bytes",
+          "value": "\"here\"",
+          "type": "u8 [4]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "4",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":32}": {
+      "variables": [
+        {
+          "variablesReference": 155,
+          "name": "items",
+          "value": "0x7fffb6c00090",
+          "namedVariables": 1,
+          "memoryReference": "0x7fffb6c00090",
+          "type": "struct List(str) *"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "2",
+          "type": "int"
+        },
+        {
+          "variablesReference": 0,
+          "name": "room",
+          "value": "2",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":155}": {
+      "variables": [
+        {
+          "variablesReference": 158,
+          "name": "value",
+          "value": "",
+          "namedVariables": 3,
+          "type": "struct List(str)"
+        }
+      ]
+    },
+    "evaluate {\"context\":\"watch\",\"expression\":\"((struct 'List(str)' *) 0x7fffb6c00090)[0]\"}": {
+      "variablesReference": 159,
+      "result": "",
+      "namedVariables": 3,
+      "type": "struct List(str)"
+    },
+    "variables {\"variablesReference\":158}": {
+      "variables": [
+        {
+          "variablesReference": 160,
+          "name": "items",
+          "value": "0x7fffb6c00060",
+          "namedVariables": 1,
+          "memoryReference": "0x7fffb6c00060",
+          "type": "struct str *"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "1",
+          "type": "int"
+        },
+        {
+          "variablesReference": 0,
+          "name": "room",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":159}": {
+      "variables": [
+        {
+          "variablesReference": 163,
+          "name": "items",
+          "value": "0x7fffb6c00060",
+          "namedVariables": 1,
+          "memoryReference": "0x7fffb6c00060",
+          "type": "struct str *"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "1",
+          "type": "int"
+        },
+        {
+          "variablesReference": 0,
+          "name": "room",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":163}": {
+      "variables": [
+        {
+          "variablesReference": 166,
+          "name": "value",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct str"
+        }
+      ]
+    },
+    "evaluate {\"context\":\"watch\",\"expression\":\"((struct 'str' *) 0x7fffb6c00060)[0]\"}": {
+      "variablesReference": 167,
+      "result": "",
+      "namedVariables": 2,
+      "type": "struct str"
+    },
+    "variables {\"variablesReference\":166}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "bytes",
+          "value": "\"a\"",
+          "type": "u8 [1]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":167}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "bytes",
+          "value": "\"a\"",
+          "type": "u8 [1]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "evaluate {\"context\":\"watch\",\"expression\":\"((struct 'List(str)' *) 0x7fffb6c00090)[1]\"}": {
+      "variablesReference": 172,
+      "result": "",
+      "namedVariables": 3,
+      "type": "struct List(str)"
+    },
+    "variables {\"variablesReference\":172}": {
+      "variables": [
+        {
+          "variablesReference": 173,
+          "name": "items",
+          "value": "0x7fffb6c00070",
+          "namedVariables": 1,
+          "memoryReference": "0x7fffb6c00070",
+          "type": "struct str *"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "2",
+          "type": "int"
+        },
+        {
+          "variablesReference": 0,
+          "name": "room",
+          "value": "2",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":173}": {
+      "variables": [
+        {
+          "variablesReference": 176,
+          "name": "value",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct str"
+        }
+      ]
+    },
+    "evaluate {\"context\":\"watch\",\"expression\":\"((struct 'str' *) 0x7fffb6c00070)[0]\"}": {
+      "variablesReference": 177,
+      "result": "",
+      "namedVariables": 2,
+      "type": "struct str"
+    },
+    "variables {\"variablesReference\":176}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "bytes",
+          "value": "\"b\"",
+          "type": "u8 [1]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":177}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "bytes",
+          "value": "\"b\"",
+          "type": "u8 [1]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "evaluate {\"context\":\"watch\",\"expression\":\"((struct 'str' *) 0x7fffb6c00070)[1]\"}": {
+      "variablesReference": 182,
+      "result": "",
+      "namedVariables": 2,
+      "type": "struct str"
+    },
+    "variables {\"variablesReference\":182}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "bytes",
+          "value": "\"c\"",
+          "type": "u8 [1]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":33}": {
+      "variables": [
+        {
+          "variablesReference": 185,
+          "name": "items",
+          "value": "0x7fffb6c00040",
+          "namedVariables": 1,
+          "memoryReference": "0x7fffb6c00040",
+          "type": "struct str *"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "2",
+          "type": "int"
+        },
+        {
+          "variablesReference": 0,
+          "name": "room",
+          "value": "2",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":185}": {
+      "variables": [
+        {
+          "variablesReference": 188,
+          "name": "value",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct str"
+        }
+      ]
+    },
+    "evaluate {\"context\":\"watch\",\"expression\":\"((struct 'str' *) 0x7fffb6c00040)[0]\"}": {
+      "variablesReference": 189,
+      "result": "",
+      "namedVariables": 2,
+      "type": "struct str"
+    },
+    "variables {\"variablesReference\":188}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "bytes",
+          "value": "\"here\"",
+          "type": "u8 [4]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "4",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":189}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "bytes",
+          "value": "\"here\"",
+          "type": "u8 [4]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "4",
+          "type": "int"
+        }
+      ]
+    },
+    "evaluate {\"context\":\"watch\",\"expression\":\"((struct 'str' *) 0x7fffb6c00040)[1]\"}": {
+      "variablesReference": 194,
+      "result": "",
+      "namedVariables": 2,
+      "type": "struct str"
+    },
+    "variables {\"variablesReference\":194}": {
+      "variables": [
+        {
+          "variablesReference": 195,
+          "name": "bytes",
+          "value": "",
+          "indexedVariables": 0,
+          "type": "u8 [0]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "0",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":34}": {
+      "variables": [
+        {
+          "variablesReference": 197,
+          "name": "items",
+          "value": "",
+          "indexedVariables": 3,
+          "type": "int [3]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "3",
+          "type": "int"
+        },
+        {
+          "variablesReference": 0,
+          "name": "room",
+          "value": "3",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":0,\"variablesReference\":197}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "0",
+          "value": "10",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":1,\"variablesReference\":197}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "1",
+          "value": "20",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":1,\"start\":2,\"variablesReference\":197}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "2",
+          "value": "30",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":35}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "bytes",
+          "value": "\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"...",
+          "type": "u8 [5000]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "5000",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"variablesReference\":36}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "bytes",
+          "value": "\"a \\\"quoted\\\" {line}\\n\\t, é\"",
+          "type": "u8 [23]"
+        },
+        {
+          "variablesReference": 0,
+          "name": "len",
+          "value": "23",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":2,\"start\":0,\"variablesReference\":37}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "0",
+          "value": "0",
+          "type": "int"
+        },
+        {
+          "variablesReference": 0,
+          "name": "1",
+          "value": "1",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":2,\"start\":0,\"variablesReference\":125}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "0",
+          "value": "1",
+          "type": "int"
+        },
+        {
+          "variablesReference": 0,
+          "name": "1",
+          "value": "2",
+          "type": "int"
+        }
+      ]
+    },
+    "variables {\"count\":2,\"start\":0,\"variablesReference\":133}": {
+      "variables": [
+        {
+          "variablesReference": 136,
+          "name": "0",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct Shape"
+        },
+        {
+          "variablesReference": 140,
+          "name": "1",
+          "value": "",
+          "namedVariables": 2,
+          "type": "struct Shape"
+        }
+      ]
+    },
+    "variables {\"count\":2,\"start\":0,\"variablesReference\":197}": {
+      "variables": [
+        {
+          "variablesReference": 0,
+          "name": "0",
+          "value": "10",
+          "type": "int"
+        },
+        {
+          "variablesReference": 0,
+          "name": "1",
+          "value": "20",
+          "type": "int"
+        }
+      ]
+    }
+  }
+}

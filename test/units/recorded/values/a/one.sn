@@ -1,0 +1,2 @@
+pub Item := (a: int)
+pub make := () -> Item { Item(1) }

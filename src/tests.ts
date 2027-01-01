@@ -5,6 +5,7 @@ import { text } from "node:stream/consumers";
 import * as vscode from "vscode";
 import { CodeLensRequest } from "vscode-languageclient/node";
 import * as z from "zod/mini";
+import { debugTest } from "./debug/tested";
 import { directory } from "./program";
 import { place, result } from "./results";
 import type { Server } from "./server";
@@ -36,6 +37,9 @@ export class Tests implements vscode.Disposable {
       },
       true,
     );
+    this.#control.createRunProfile("Debug", vscode.TestRunProfileKind.Debug, async (asked, stop) => {
+      await this.debug(asked, stop);
+    });
     this.#control.resolveHandler = (item) => (item ? undefined : this.#all("**/*.sn"));
     this.#control.refreshHandler = () => this.#all("**/*.sn");
     const files = vscode.workspace.createFileSystemWatcher("**/*.sn");
@@ -147,6 +151,49 @@ export class Tests implements vscode.Disposable {
 
   // Running them.
 
+  /** Runs the tests that were asked for, each in a debug session of its own, one after the other. */
+  async debug(asked: vscode.TestRunRequest, stop: vscode.CancellationToken): Promise<Count> {
+    const count: Count = { passed: 0, failed: 0, broken: 0 };
+    if (!vscode.workspace.isTrusted) return count;
+    const run = this.#control.createTestRun(asked);
+    try {
+      for (const item of this.#asked(asked)) {
+        const test = this.#tests.get(item);
+        if (!test || stop.isCancellationRequested || run.token.isCancellationRequested) break;
+        run.started(item);
+        const file = path.relative(directory(test.program), test.file);
+        const { code, output } = await debugTest(test.program, { file, name: test.name }, run.token);
+        run.appendOutput(output.replaceAll("\n", "\r\n"), undefined, item);
+        if (code === 0) {
+          count.passed += 1;
+          run.passed(item);
+        } else if (code === undefined) {
+          run.skipped(item);
+        } else {
+          count.failed += 1;
+          run.failed(item, message(output || `exit code ${code}`, directory(test.program)));
+        }
+      }
+    } finally {
+      run.end();
+    }
+    return count;
+  }
+
+  /** The tests that a request is about. */
+  *#asked(asked: vscode.TestRunRequest): Generator<vscode.TestItem> {
+    const without = new Set(asked.exclude);
+    for (const top of asked.include ?? Array.from(this.#control.items, ([, item]) => item)) {
+      yield* this.#leaves(top, without);
+    }
+  }
+
+  /** The test of a program with this name, as a request that asks for it alone. */
+  request(program: string, name: string): vscode.TestRunRequest | undefined {
+    const include = [...this.#under(program)].filter((item) => this.#tests.get(item)?.name === name);
+    return include.length === 0 ? undefined : new vscode.TestRunRequest(include);
+  }
+
   async #run(asked: vscode.TestRunRequest, stop: vscode.CancellationToken): Promise<Count> {
     const count: Count = { passed: 0, failed: 0, broken: 0 };
     const snacc = await this.#server.binary();
@@ -154,14 +201,11 @@ export class Tests implements vscode.Disposable {
     // snacc reads what is saved.
     await vscode.workspace.saveAll(false);
     const programs = new Map<string, Map<string, vscode.TestItem>>();
-    const without = new Set(asked.exclude);
-    for (const top of asked.include ?? Array.from(this.#control.items, ([, item]) => item)) {
-      for (const item of this.#leaves(top, without)) {
-        const test = this.#tests.get(item);
-        if (!test) continue;
-        const wanted = programs.get(test.program) ?? new Map<string, vscode.TestItem>();
-        programs.set(test.program, wanted.set(key(test.file, test.name), item));
-      }
+    for (const item of this.#asked(asked)) {
+      const test = this.#tests.get(item);
+      if (!test) continue;
+      const wanted = programs.get(test.program) ?? new Map<string, vscode.TestItem>();
+      programs.set(test.program, wanted.set(key(test.file, test.name), item));
     }
     const run = this.#control.createTestRun(asked);
     try {
