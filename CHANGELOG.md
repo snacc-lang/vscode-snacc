@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Debugging on Linux with gdb 14 or newer: press `F5`, or click the bug beside the play button.
+- Breakpoints with conditions, stepping, and a stop at every panic with its text.
+- Strings, lists, options, variants, records and maps look the way snacc prints them.
+- Debug one test from the test view.
+
 ## 0.2.0
 
 - Written anew in TypeScript, in one small file.
