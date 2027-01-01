@@ -5,8 +5,8 @@ Thanks for having a look! What the editor knows about your program comes from [s
 ```sh
 pnpm install
 pnpm lint && pnpm types && pnpm test
-SNACC=$(which snacc) xvfb-run -a pnpm test:editor   # in a real VS Code, which it downloads
-pnpm package                                        # snacc-VERSION.vsix
+SNACC=$(which snacc) xvfb-run -a pnpm test:editor  # in a real VS Code, which it downloads
+pnpm package                                       # snacc-VERSION.vsix
 ```
 
 The debugger is in `src/debug`: an adapter that runs inside the editor and rewrites what goes between it and `gdb -i dap`. Its tests replay what gdb said, in `test/units/recorded`. The editor suite needs `gdb` too.
@@ -29,8 +29,8 @@ What has to be there once, before the first time:
 | [Open VSX](https://open-vsx.org) (VSCodium, Cursor) | an account with the publisher agreement signed, a token, and the namespace: `pnpm dlx ovsx create-namespace snacc` |
 
 ```sh
-pnpm exec vsce publish --packagePath snacc-0.3.0.vsix   # asks for VSCE_PAT
-pnpm dlx ovsx publish snacc-0.3.0.vsix                  # asks for OVSX_PAT
+pnpm exec vsce publish --packagePath snacc-0.3.0.vsix  # asks for VSCE_PAT
+pnpm dlx ovsx publish snacc-0.3.0.vsix                 # asks for OVSX_PAT
 ```
 
 No token is in this repository or its CI.
