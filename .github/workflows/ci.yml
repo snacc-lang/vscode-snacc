@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       image: node:24-trixie
+      # The first process collects those whose parent is gone, or they look as if they still ran.
+      options: --init
     timeout-minutes: 15
     env:
       SNACC: ${{ github.workspace }}/snacc/bin/snacc
