@@ -43,6 +43,13 @@ function session(options: Partial<Options> = {}, prepare: () => Promise<Prepared
   return { relay, ask, answer, event, sent, responses, events, stopped: () => stopped };
 }
 
+/** One whose program runs. */
+function running(options: Partial<Options> = {}) {
+  const it = session(options);
+  it.ask("configurationDone");
+  return it;
+}
+
 const turn = () => new Promise((next) => setImmediate(next));
 
 afterEach(() => vi.useRealTimers());
@@ -63,6 +70,15 @@ test("what comes behind launch waits until the program is built", async () => {
   await turn();
   expect(it.sent("launch").at(0)).toMatchObject({ arguments: { program: "/tmp/app" } });
   expect(it.sent("configurationDone")).toHaveLength(1);
+});
+
+test("what gdb says before the program runs is not of the program", () => {
+  const it = session();
+  const said = (output: string) => it.event("output", { category: "stdout", output });
+  said("Breakpoint 2 at 0x118e: file main.sn, line 5.\n");
+  it.ask("configurationDone");
+  said("one\n");
+  expect(it.events().map(({ body }) => body?.output)).toEqual(["one\n"]);
 });
 
 test("a program that does not build ends the session, and shows no dialog", async () => {
@@ -121,7 +137,7 @@ async function atExit(it: Session, caller: string, file = "/tmp/top/lib/core/sto
 }
 
 test("a panic stops as an exception, also when its text is behind the stop", async () => {
-  const it = session();
+  const it = running();
   it.event("output", { category: "stdout", output: "before\n" });
   await atExit(it, "die");
   expect(it.events().map(({ event }) => event)).toEqual(["output"]);
@@ -166,7 +182,7 @@ test("a breakpoint that the editor did not set is not put into its list", () => 
 });
 
 test("the zero byte of a passed test is not shown", () => {
-  const it = session();
+  const it = running();
   it.event("output", { output: "\0" });
   it.event("output", { output: "a\0" });
   expect(it.events().map(({ body }) => body?.output)).toEqual(["a"]);

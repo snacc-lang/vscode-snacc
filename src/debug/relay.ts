@@ -86,6 +86,8 @@ export class Relay {
   #panicked: (() => void) | undefined;
   #entry: boolean;
   #over = false;
+  /** Whether the editor is done with what comes before the program runs. */
+  #begun = false;
   /** Whether gdb said itself that the program is gone. */
   #terminated = false;
   /** Whether the editor asked to disconnect, after which gdb may end without a word. */
@@ -164,6 +166,7 @@ export class Relay {
   #take(request: Request): void {
     const args = request.arguments ?? {};
     if (running.has(request.command)) this.#ran();
+    if (request.command === "configurationDone") this.#begun = true;
     if (request.command === "disconnect") this.#leaving = true;
     switch (request.command) {
       case "initialize":
@@ -318,6 +321,9 @@ export class Relay {
 
   #event(event: Event): void {
     const body = event.body ?? {};
+    // The program does not run yet, so these are words of gdb: up to version 16 it says something about each new
+    // breakpoint, whatever its logging is set to. About one that is set later it still does.
+    if (event.event === "output" && !this.#begun) return;
     if (event.event === "output") {
       const output = Output.safeParse(body);
       if (output.success) {
